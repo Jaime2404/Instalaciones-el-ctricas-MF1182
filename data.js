@@ -1249,7 +1249,7 @@ var COURSE_DATA = {
     "Evitar que vuelvan a aparecer averías.",
     "Garantizar el funcionamiento de las instalaciones bajo las mismas condiciones de funcionamiento base y bajo condiciones extremas.",
     "Conseguir el funcionamiento de las instalaciones, cuando éstas fallan.",
-    "Conseguir que la instalación logre pasar las pruebas ytests en el peor de los casos de funcionamiento."
+    "Conseguir que la instalación logre pasar las pruebas y tests en el peor de los casos de funcionamiento."
    ],
    "correctIndex": 1
   },
