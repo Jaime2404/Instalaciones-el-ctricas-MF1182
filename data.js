@@ -548,7 +548,7 @@ var COURSE_DATA = {
    "options": [
     "Los requisitos de diseño.",
     "Los anexos.",
-    "Los pliego de condiciones.",
+    "Los pliegos de condiciones.",
     "Las normas y las referencias."
    ],
    "correctIndex": 2
