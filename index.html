@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mantenimiento de Instalaciones Eléctricas | Resúmenes y Evaluación</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="practice.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">MF1182_3</span>
+        <div>
+          <h1>Mantenimiento de Instalaciones Eléctricas</h1>
+          <p class="subtitle">Guía de estudio interactiva, resúmenes por unidad y autoevaluación REBT</p>
+        </div>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li class="nav-item dropdown">
+            <button class="nav-btn dropdown-toggle" data-uf="G1" aria-expanded="false">UD1-2 · Estructura <span class="arrow">▾</span></button>
+            <ul class="dropdown-menu">
+              <li><a href="#ud1" data-doc="MF1182_3" data-unit="UD1">UD1. Estructura del mantenimiento</a></li>
+              <li><a href="#ud2" data-doc="MF1182_3" data-unit="UD2">UD2. Gestión del aprovisionamiento</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <button class="nav-btn dropdown-toggle" data-uf="G2" aria-expanded="false">UD3-4 · Organización <span class="arrow">▾</span></button>
+            <ul class="dropdown-menu">
+              <li><a href="#ud3" data-doc="MF1182_3" data-unit="UD3">UD3. Organización del mantenimiento</a></li>
+              <li><a href="#ud4" data-doc="MF1182_3" data-unit="UD4">UD4. Interpretación de la documentación técnica</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <button class="nav-btn dropdown-toggle" data-uf="G3" aria-expanded="false">UD5-6 · Gestión <span class="arrow">▾</span></button>
+            <ul class="dropdown-menu">
+              <li><a href="#ud5" data-doc="MF1182_3" data-unit="UD5">UD5. Planificación y gestión del mantenimiento</a></li>
+              <li><a href="#ud6" data-doc="MF1182_3" data-unit="UD6">UD6. Gestión de residuos</a></li>
+            </ul>
+          </li>
+          <!-- Práctica adaptativa -->
+          <li class="nav-item">
+            <button class="nav-btn practice-tab-btn" id="openPracticeBtn">Práctica Adaptativa</button>
+          </li>
+
+          <!-- Pestaña 4: Evaluación -->
+          <li class="nav-item">
+            <button class="nav-btn eval-tab-btn" id="openEvalBtn" data-tab="evaluacion">
+              Evaluación Final
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="summaryView" class="view-section active">
+      <div class="breadcrumb" id="breadcrumb">MF1182_3 &rsaquo; UD1</div>
+      <article class="summary-card" id="summaryContainer"></article>
+    </section>
+
+    <section id="evalView" class="view-section" hidden>
+      <div class="eval-header-card">
+        <div>
+          <h2>Autoevaluación Global del Módulo</h2>
+          <p>Selecciona la respuesta correcta en cada cuestión. Se corregirá al instante y podrás descargar tu informe en PDF.</p>
+        </div>
+        <div class="student-box">
+          <label for="studentName">Nombre del alumno/a (para el PDF):</label>
+          <input type="text" id="studentName" placeholder="Ej. Jaime Fajardo" />
+        </div>
+      </div>
+
+      <div class="scoreboard-bar" id="scoreboardBar">
+        <div class="score-stats">
+          <span class="stat-pill neutral">Respondidas: <strong id="statAnswered">0</strong> / <strong id="statTotal">0</strong></span>
+          <span class="stat-pill success">Correctas: <strong id="statCorrect">0</strong></span>
+          <span class="stat-pill danger">Incorrectas: <strong id="statWrong">0</strong></span>
+          <span class="stat-pill grade">Nota actual: <strong id="statGrade">0.00</strong> / 10</span>
+        </div>
+
+        <div class="eval-actions">
+          <select id="filterUf" aria-label="Filtrar preguntas por Unidad Didáctica"><option value="ALL">Todas (80 preguntas)</option>
+            <option value="UD1">Solo UD1 (10 preguntas)</option>
+            <option value="UD2">Solo UD2 (10 preguntas)</option>
+            <option value="UD3">Solo UD3 (10 preguntas)</option>
+            <option value="UD4">Solo UD4 (10 preguntas)</option>
+            <option value="UD5">Solo UD5 (10 preguntas)</option>
+            <option value="UD6">Solo UD6 (10 preguntas)</option>
+            <option value="TEST">Test Final (20 preguntas)</option></select>
+          <button type="button" class="btn btn-secondary" id="resetQuizBtn">Reiniciar test</button>
+          <button type="button" class="btn btn-primary" id="downloadPdfBtn">Descargar Informe PDF</button>
+        </div>
+      </div>
+
+      <div id="questionsContainer" class="questions-list"></div>
+
+      <div class="final-summary-card" id="finalSummaryCard">
+        <h3>Resultado Final y Plan de Refuerzo</h3>
+        <div id="finalSummaryContent">
+          <p class="muted">Responde las preguntas para visualizar tu calificación detallada y las unidades recomendadas para repasar.</p>
+        </div>
+      </div>
+    </section>
+    <section id="practiceView" class="view-section" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Recurso formativo · Instalaciones Eléctricas en el Entorno de Edificios (REBT)</p>
+    </div>
+  </footer>
+</body>
+</html>
