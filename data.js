@@ -873,7 +873,7 @@ var COURSE_DATA = {
     "Funciones del personal.",
     "Número de efectivos."
    ],
-   "correctIndex": 2
+   "correctIndex": 0
   },
   {
    "id": "UD5_10",
