@@ -1038,7 +1038,7 @@ var COURSE_DATA = {
    "options": [
     "Está compuesta por las actividades de logística, adquisición y almacenamiento de las materias primas.",
     "Está compuesta por todas aquellas actividades que se ocupan de seleccionar, adquirir y almacenar las materias primas necesarias en el proceso productivo, y del almacenamiento de los productos fabricados por la empresa.",
-    "Estás compuesta por las actividades que se ocupan de seleccionar, adquirir, almacenar y financiar las materias primas necesarias en el proceso productivo, y del almacenamiento de los productos fabricados por la empresa.",
+    "Está compuesta por las actividades que se ocupan de seleccionar, adquirir, almacenar y financiar las materias primas necesarias en el proceso productivo, y del almacenamiento de los productos fabricados por la empresa.",
     "Ninguna de las anteriores."
    ],
    "correctIndex": 1
